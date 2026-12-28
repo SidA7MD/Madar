@@ -49,14 +49,28 @@ class AlarmPermissions {
 
 enum AlarmIssue { notifications, exactAlarms, battery, fullScreen }
 
+/// A tone picked in the system picker. An empty [uri] means the phone's alarm tone.
+@immutable
+class PickedSound {
+  const PickedSound({required this.uri, required this.title});
+
+  final String uri;
+  final String title;
+}
+
 /// Owns every scheduled OS notification. [sync] rebuilds them all from the
 /// saved prayers: cancel everything, then schedule daily repeats.
 abstract interface class AlarmScheduler {
-  Future<void> sync(List<PrayerTime> prayers);
+  /// [sound] is a content URI; empty means the phone's alarm tone.
+  Future<void> sync(List<PrayerTime> prayers, {String sound = ''});
   Future<void> cancelAll();
 
   /// One-off alarm a minute from now. Returns when it will ring.
-  Future<DateTime> scheduleTest();
+  Future<DateTime> scheduleTest({String sound = ''});
+
+  /// Opens the system tone picker, which previews tones before saving.
+  /// Null when cancelled or not available on this platform.
+  Future<PickedSound?> pickSound(String current);
 
   /// Stops a ringing alarm. Also removes its daily repeat: sync afterwards.
   Future<void> stop(int notificationId);
@@ -73,13 +87,16 @@ class NoopAlarmScheduler implements AlarmScheduler {
   const NoopAlarmScheduler();
 
   @override
-  Future<void> sync(List<PrayerTime> prayers) async {}
+  Future<void> sync(List<PrayerTime> prayers, {String sound = ''}) async {}
 
   @override
   Future<void> cancelAll() async {}
 
   @override
-  Future<DateTime> scheduleTest() async => DateTime.now().add(const Duration(minutes: 1));
+  Future<DateTime> scheduleTest({String sound = ''}) async => DateTime.now().add(const Duration(minutes: 1));
+
+  @override
+  Future<PickedSound?> pickSound(String current) async => null;
 
   @override
   Future<void> stop(int notificationId) async {}

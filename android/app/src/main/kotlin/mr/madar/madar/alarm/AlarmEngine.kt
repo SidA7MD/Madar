@@ -39,9 +39,9 @@ object AlarmEngine {
         AlarmStore.saveOneOff(ctx, null)
     }
 
-    fun scheduleTest(ctx: Context, title: String, body: String): Long {
+    fun scheduleTest(ctx: Context, title: String, body: String, sound: String = ""): Long {
         val at = System.currentTimeMillis() + 60_000
-        val alarm = DailyAlarm(TEST_ALARM_ID, title, body, -1, false, "0|0")
+        val alarm = DailyAlarm(TEST_ALARM_ID, title, body, -1, false, "0|0", sound)
         AlarmStore.saveOneOff(ctx, alarm)
         ctx.getSharedPreferences("madar_alarms", Context.MODE_PRIVATE).edit().putLong("one_off_at", at).apply()
         schedule(ctx, alarm, at)

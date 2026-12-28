@@ -234,35 +234,34 @@ class _TimeCard extends StatelessWidget {
                     Icon(icon, color: AppColors.gold, size: 28),
                     const Spacer(),
                     if (now)
-                      Container(
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Container(
                         padding: const EdgeInsetsDirectional.symmetric(horizontal: Space.sm, vertical: 2),
                         decoration: BoxDecoration(color: AppColors.gold, borderRadius: BorderRadius.circular(8)),
                         child: Text('الآن', style: readex(11, FontWeight.w600, color: AppColors.ink)),
+                          ),
+                        ),
                       ),
                   ],
                 ),
                 const SizedBox(height: Space.lg),
                 Text(category.title, style: readex(17, FontWeight.w600, color: fg)),
                 const SizedBox(height: Space.md),
-                Row(
-                  children: [
-                    Expanded(
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(4),
-                        child: LinearProgressIndicator(
-                          value: total == 0 ? 0 : done / total,
-                          minHeight: 5,
-                          color: AppColors.gold,
-                          backgroundColor: now ? AppColors.borderDark : AppColors.borderLight,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: Space.sm),
-                    Text(
-                      '$done من $total',
-                      style: readex(12, FontWeight.w500, color: now ? AppColors.mutedDark : AppColors.mutedLight),
-                    ),
-                  ],
+                Text(
+                  '$done من $total',
+                  style: readex(12, FontWeight.w500, color: now ? AppColors.mutedDark : AppColors.mutedLight),
+                ),
+                const SizedBox(height: Space.xs),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: LinearProgressIndicator(
+                    value: total == 0 ? 0 : done / total,
+                    minHeight: 5,
+                    color: AppColors.gold,
+                    backgroundColor: now ? AppColors.borderDark : AppColors.borderLight,
+                  ),
                 ),
               ],
             ),

@@ -11,14 +11,23 @@ class FakeAlarmScheduler implements AlarmScheduler {
   AlarmPermissions afterRequest = AlarmPermissions.granted;
   int requests = 0;
 
+  final sounds = <String>[];
+  PickedSound? nextPick;
+
   @override
-  Future<void> sync(List<PrayerTime> prayers) async => syncs.add(List.of(prayers));
+  Future<void> sync(List<PrayerTime> prayers, {String sound = ''}) async {
+    syncs.add(List.of(prayers));
+    sounds.add(sound);
+  }
+
+  @override
+  Future<PickedSound?> pickSound(String current) async => nextPick;
 
   @override
   Future<void> cancelAll() async => cancels++;
 
   @override
-  Future<DateTime> scheduleTest() async {
+  Future<DateTime> scheduleTest({String sound = ''}) async {
     tests++;
     return DateTime(2026);
   }

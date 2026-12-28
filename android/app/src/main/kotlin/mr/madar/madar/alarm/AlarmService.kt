@@ -39,6 +39,7 @@ class AlarmService : Service() {
         const val EXTRA_BODY = "body"
         const val EXTRA_EARLY = "early"
         const val EXTRA_PAYLOAD = "payload"
+        const val EXTRA_SOUND = "sound"
 
         private const val CHANNEL = "madar_ringing_v1"
         private const val NOTIFICATION_ID = 7000
@@ -81,6 +82,7 @@ class AlarmService : Service() {
         val body = intent.getStringExtra(EXTRA_BODY) ?: ""
         val early = intent.getBooleanExtra(EXTRA_EARLY, false)
         val payload = intent.getStringExtra(EXTRA_PAYLOAD) ?: ""
+        val sound = intent.getStringExtra(EXTRA_SOUND).orEmpty()
 
         // Must be called within seconds of startForegroundService.
         val notification = buildNotification(title, body, payload)
@@ -94,7 +96,7 @@ class AlarmService : Service() {
         ringingPayload = payload
         acquireWakeLock(if (early) EARLY_RING_MS else RING_MS)
         raiseAlarmVolume()
-        play(loop = !early)
+        play(loop = !early, chosen = sound)
         vibrate(repeat = !early)
         handler.removeCallbacks(timeout)
         handler.postDelayed(timeout, if (early) EARLY_RING_MS else RING_MS)
@@ -155,12 +157,14 @@ class AlarmService : Service() {
             ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)
             ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
 
-    private fun play(loop: Boolean) {
+    private fun play(loop: Boolean, chosen: String) {
         val attrs = AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_ALARM)
             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
             .build()
+        // The chosen tone first; if it cannot play (deleted, no access), the device alarm tone.
         val candidates = listOfNotNull(
+            chosen.takeIf { it.isNotEmpty() }?.let(Uri::parse),
             alarmUri(),
             RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE),
         ).distinct()

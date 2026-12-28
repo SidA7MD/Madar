@@ -121,10 +121,29 @@ void main() {
 
   testWidgets('settings schedules a test alarm', (tester) async {
     final fake = await pump(tester, onboarded: true, initial: '/settings');
-    await tester.tap(find.text('تجربة التنبيه بعد دقيقة'));
+    await tester.tap(find.text('تجربة التنبيه'));
     await tester.pumpAndSettle();
     expect(fake.tests, 1);
-    expect(find.text('سيرنّ التنبيه بعد دقيقة'), findsOneWidget);
+    expect(find.textContaining('سيرنّ التنبيه بعد دقيقة'), findsOneWidget);
+  });
+
+  testWidgets('choosing an alarm sound saves it and resyncs every alarm (F10)', (tester) async {
+    final fake = FakeAlarmScheduler()..nextPick = const PickedSound(uri: 'content://media/internal/audio/7', title: 'Morning');
+    await pump(tester, onboarded: true, initial: '/settings', scheduler: fake);
+    expect(find.text('نغمة المنبّه في الهاتف'), findsOneWidget);
+    final before = fake.syncs.length;
+
+    await tester.tap(find.text('صوت المنبّه'));
+    await tester.pumpAndSettle();
+    expect(find.text('Morning'), findsOneWidget);
+    expect(fake.syncs.length, before + 1);
+    expect(fake.sounds.last, 'content://media/internal/audio/7');
+
+    // Cancelling the picker changes nothing.
+    fake.nextPick = null;
+    await tester.tap(find.text('صوت المنبّه'));
+    await tester.pumpAndSettle();
+    expect(find.text('Morning'), findsOneWidget);
   });
 
   test('router knows the alarm route', () {

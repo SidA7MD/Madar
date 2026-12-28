@@ -13,6 +13,8 @@ data class DailyAlarm(
     val minutes: Int,
     val early: Boolean,
     val payload: String,
+    /** Content URI of the chosen alarm sound; empty means the device's alarm tone. */
+    val sound: String = "",
 ) {
     fun toJson(): JSONObject = JSONObject()
         .put("id", id)
@@ -21,6 +23,7 @@ data class DailyAlarm(
         .put("minutes", minutes)
         .put("early", early)
         .put("payload", payload)
+        .put("sound", sound)
 
     companion object {
         fun fromJson(o: JSONObject) = DailyAlarm(
@@ -30,6 +33,7 @@ data class DailyAlarm(
             minutes = o.getInt("minutes"),
             early = o.optBoolean("early"),
             payload = o.optString("payload"),
+            sound = o.optString("sound"),
         )
 
         fun fromMap(m: Map<*, *>) = DailyAlarm(
@@ -39,6 +43,7 @@ data class DailyAlarm(
             minutes = (m["minutes"] as Number).toInt(),
             early = m["early"] as? Boolean ?: false,
             payload = (m["payload"] as? String).orEmpty(),
+            sound = (m["sound"] as? String).orEmpty(),
         )
     }
 }

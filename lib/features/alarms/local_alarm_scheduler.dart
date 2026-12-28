@@ -91,7 +91,7 @@ class LocalAlarmScheduler implements AlarmScheduler {
       a.early ? 'بعد ${a.prayer.earlyMin} دقائق' : 'حان الآن وقت ${a.prayer.name}';
 
   @override
-  Future<void> sync(List<PrayerTime> prayers) async {
+  Future<void> sync(List<PrayerTime> prayers, {String sound = ''}) async {
     final plan = planAlarms(prayers);
     if (Platform.isAndroid) {
       await _native.invokeMethod<void>('sync', [
@@ -103,6 +103,8 @@ class LocalAlarmScheduler implements AlarmScheduler {
             'minutes': a.minutes,
             'early': a.early,
             'payload': a.payload,
+            // Early alerts are short reminders and use the phone's alarm tone.
+            'sound': a.early ? '' : sound,
           },
       ]);
       return;
@@ -135,11 +137,11 @@ class LocalAlarmScheduler implements AlarmScheduler {
   }
 
   @override
-  Future<DateTime> scheduleTest() async {
+  Future<DateTime> scheduleTest({String sound = ''}) async {
     const title = 'تنبيه تجريبي';
     const body = 'إن سمعت هذا فالتنبيهات تعمل';
     if (Platform.isAndroid) {
-      final ms = await _native.invokeMethod<int>('scheduleTest', {'title': title, 'body': body});
+      final ms = await _native.invokeMethod<int>('scheduleTest', {'title': title, 'body': body, 'sound': sound});
       return DateTime.fromMillisecondsSinceEpoch(ms ?? 0);
     }
     final at = tz.TZDateTime.now(tz.local).add(const Duration(minutes: 1));
@@ -164,6 +166,14 @@ class LocalAlarmScheduler implements AlarmScheduler {
     } else {
       await _plugin.cancel(id: notificationId);
     }
+  }
+
+  @override
+  Future<PickedSound?> pickSound(String current) async {
+    if (!Platform.isAndroid) return null;
+    final r = await _native.invokeMapMethod<String, String>('pickSound', {'current': current});
+    if (r == null) return null;
+    return PickedSound(uri: r['uri'] ?? '', title: r['title'] ?? '');
   }
 
   @override

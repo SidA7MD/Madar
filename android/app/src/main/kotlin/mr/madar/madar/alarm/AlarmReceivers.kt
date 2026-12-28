@@ -17,6 +17,7 @@ class AlarmReceiver : BroadcastReceiver() {
             .putExtra(AlarmService.EXTRA_BODY, alarm.body)
             .putExtra(AlarmService.EXTRA_EARLY, alarm.early)
             .putExtra(AlarmService.EXTRA_PAYLOAD, alarm.payload)
+            .putExtra(AlarmService.EXTRA_SOUND, alarm.sound)
         // Alarm clock broadcasts may start a foreground service from the background.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             context.startForegroundService(service)

@@ -27,6 +27,7 @@ final prayerRepositoryProvider = Provider<PrayerRepository>(
     storage: ref.watch(storageProvider),
     scheduler: ref.watch(alarmSchedulerProvider),
     alarmsAllowed: () => ref.read(settingsProvider).onboardingDone,
+    alarmSound: () => ref.read(settingsProvider).alarmSound,
   ),
 );
 
@@ -37,7 +38,8 @@ class PrayerRepository {
     required this.storage,
     required this.scheduler,
     required this.alarmsAllowed,
-  });
+    String Function()? alarmSound,
+  }) : alarmSound = alarmSound ?? (() => '');
 
   final Storage storage;
   final AlarmScheduler scheduler;
@@ -45,6 +47,9 @@ class PrayerRepository {
   /// Sample times must not ring as real ones: alarms are only synced after
   /// onboarding confirmed the times.
   final bool Function() alarmsAllowed;
+
+  /// The chosen alarm tone, passed to every alarm.
+  final String Function() alarmSound;
 
   /// Loads saved prayers, migrating or seeding samples when needed.
   List<PrayerTime> load() {
@@ -85,7 +90,7 @@ class PrayerRepository {
 
   Future<void> syncAlarms(List<PrayerTime> prayers) async {
     if (!alarmsAllowed()) return;
-    await scheduler.sync(prayers);
+    await scheduler.sync(prayers, sound: alarmSound());
   }
 
   Future<List<PrayerTime>> update(List<PrayerTime> current, PrayerTime changed) =>

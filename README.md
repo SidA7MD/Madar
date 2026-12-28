@@ -30,7 +30,7 @@ assets/
   adhkar/adhkar.json        all of Hisn al-Muslim, built by tool/build_adhkar.py;
                             "reviewed": false until a qualified reviewer signs off
   fonts/                    Readex Pro, Amiri (OFL, bundled)
-  sounds/                   bundled alarm sounds (later)
+  icon/                     icon and splash art (tool/make_icon.py)
 android/app/src/main/kotlin/mr/madar/madar/alarm/
                             native alarm engine: setAlarmClock + a foreground service
                             that plays on the alarm stream (rings locked, on silent,
@@ -67,7 +67,7 @@ python -I tool/build_adhkar.py <chapter dir> /dev/null --report   # what to look
 | 1 Design system and shell | Done |
 | 2 Data and times screen | Done (F2, F3, F4 apart from alarm behaviour) |
 | 3 Today screen | Done (F1, with midnight and after-العشاء tests) |
-| 4 Alarms | Done on a Samsung A56 (Android 17): rings locked, on silent, in battery saver. Sound choice (F10) moves to Phase 6 |
+| 4 Alarms | Done on a Samsung A56 (Android 17): rings locked, on silent, in battery saver |
 | 5 Adhkar | Code done (F7, F8): all of Hisn al-Muslim, morning and evening separate. Waiting on the content review and a check of hisnmuslim.com reuse terms |
-| 6 Settings and polish | Next |
-| 7 Hardening | Not started |
+| 6 Settings and polish | Done: alarm tone picker (F10), text size (F9), icon and splash, every screen checked at 200% text |
+| 7 Hardening | Next: profiling and a three-day alarm soak test |

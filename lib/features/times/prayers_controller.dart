@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../settings/app_settings.dart';
 import 'prayer_repository.dart';
 import 'prayer_time.dart';
 
@@ -33,7 +32,7 @@ class PrayersController extends Notifier<List<PrayerTime>> {
       state,
       name: name,
       minutes: minutes,
-      sound: ref.read(settingsProvider).defaultSound,
+      sound: PrayerTime.defaultSound,
     );
     return state.firstWhere((p) => !before.contains(p.id));
   }
