@@ -6,24 +6,20 @@ import '../../app/theme.dart';
 import 'adhkar_content.dart';
 import 'counters.dart';
 
-const _eastern = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-
-String arabicDigits(int n) => n.toString().split('').map((c) => _eastern[int.parse(c)]).join();
-
-/// "ذكر واحد", "ذكران", "٣ أذكار", "١١ ذكرًا".
+/// "ذكر واحد", "ذكران", "3 أذكار", "11 ذكرًا".
 String adhkarCount(int n) {
   if (n == 1) return 'ذكر واحد';
   if (n == 2) return 'ذكران';
-  if (n >= 3 && n <= 10) return '${arabicDigits(n)} أذكار';
-  return '${arabicDigits(n)} ذكرًا';
+  if (n >= 3 && n <= 10) return '$n أذكار';
+  return '$n ذكرًا';
 }
 
-/// "مرة", "مرتان", "٣ مرات", "٣٣ مرة".
+/// "مرة", "مرتان", "3 مرات", "33 مرة".
 String timesLabel(int n) {
   if (n == 1) return 'مرة';
   if (n == 2) return 'مرتان';
-  if (n >= 3 && n <= 10) return '${arabicDigits(n)} مرات';
-  return '${arabicDigits(n)} مرة';
+  if (n >= 3 && n <= 10) return '$n مرات';
+  return '$n مرة';
 }
 
 int doneIn(AdhkarCategory c, Counters counters) =>
@@ -57,8 +53,8 @@ class RingCounter extends StatelessWidget {
     return Semantics(
       button: true,
       label: done
-          ? 'تمّ، ${arabicDigits(repeat)} من ${arabicDigits(repeat)}'
-          : 'عدّاد، ${arabicDigits(count)} من ${arabicDigits(repeat)}، انقر للعدّ',
+          ? 'تمّ، $repeat من $repeat'
+          : 'عدّاد، $count من $repeat، انقر للعدّ',
       excludeSemantics: true,
       child: AnimatedScale(
         scale: done ? 1.04 : 1,
@@ -86,11 +82,11 @@ class RingCounter extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text(
-                                arabicDigits(count),
+                                '$count',
                                 style: readex(36, FontWeight.w500, color: AppColors.ink)
                                     .copyWith(fontFeatures: const [FontFeature.tabularFigures()], height: 1.1),
                               ),
-                              Text('من ${arabicDigits(repeat)}', style: AppText.caption()),
+                              Text('من $repeat', style: AppText.caption()),
                             ],
                           ),
                   ),
@@ -167,7 +163,7 @@ class MiniRing extends StatelessWidget {
           child: complete
               ? Icon(Icons.check_rounded, size: size * 0.5, color: onDark ? AppColors.gold : AppColors.ink)
               : Text(
-                  arabicDigits(done),
+                  '$done',
                   style: readex(size * 0.32, FontWeight.w600, color: onDark ? AppColors.sand : AppColors.ink),
                 ),
         ),

@@ -254,7 +254,7 @@ class _ReaderHeader extends StatelessWidget {
                   ),
                   const SizedBox(width: Space.md),
                   Text(
-                    '${arabicDigits(done)} من ${arabicDigits(total)}',
+                    '$done من $total',
                     style: AppText.caption(color: AppColors.mutedDark),
                   ),
                 ],
@@ -459,7 +459,7 @@ class _CounterBar extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text('${arabicDigits(index + 1)} / ${arabicDigits(total)}', style: AppText.caption()),
+                      Text('${index + 1} / $total', style: AppText.caption()),
                       if (!dhikr.isGuidance && count > 0)
                         TextButton(
                           onPressed: onReset,

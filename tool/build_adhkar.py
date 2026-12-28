@@ -34,7 +34,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from adhkar_morning_evening import BASMALA, SPEC  # noqa: E402
 from adhkar_overrides import OVERRIDES, TITLES  # noqa: E402
 
-EASTERN = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 OPEN, CLOSE = chr(0xFD3F), chr(0xFD3E)  # the ornate bracket before a verse, and after it
 
 SKIP_CHAPTERS = {
@@ -91,7 +90,7 @@ def bare(s):
 
 def words(s, keep_marks=False):
     s = nfc(s).replace("ـ", "")
-    s = re.sub(f"{OPEN}[٠-٩]+{CLOSE}", " ", s)
+    s = re.sub(f"{OPEN}[0-9٠-٩]+{CLOSE}", " ", s)
     s = re.sub(f"[^\\w{MARKS}]+", " ", s)
     toks = [t for t in s.split() if not t.isdigit()]
     return toks if keep_marks else [bare(t) for t in toks]
@@ -142,7 +141,7 @@ def clean(raw):
 
 
 def verse_marker(n):
-    return f"{OPEN}{str(n).translate(EASTERN)}{CLOSE}"
+    return f"{OPEN}{n}{CLOSE}"
 
 
 def quran(passage, first_verse):
@@ -271,7 +270,7 @@ def needs_look(text):
 
 
 def source_label(hisn_id):
-    return f"حصن المسلم، رقم {str(hisn_id).translate(EASTERN)}"
+    return f"حصن المسلم، رقم {hisn_id}"
 
 
 def load(src, cid):

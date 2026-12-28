@@ -80,7 +80,8 @@ class _TopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final date = DateFormat('EEEE، d MMMM', 'ar').format(now);
+    // Western digits everywhere in the app, whatever the locale data says.
+    final date = (DateFormat('EEEE، d MMMM', 'ar')..useNativeDigits = false).format(now);
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(Space.xl, Space.sm, Space.sm, 0),
       child: Row(

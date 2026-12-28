@@ -93,10 +93,10 @@ void main() {
 
     test('Quran passages carry verse numbers', () {
       final kursi = morning.items.firstWhere((d) => d.title == 'آية الكرسي');
-      expect(kursi.text, contains('٢٥٥'));
+      expect(kursi.text, contains('255'));
       final ikhlas = morning.items.firstWhere((d) => d.title == 'سورة الإخلاص');
-      expect(ikhlas.text, contains('١'));
-      expect(ikhlas.text, contains('٤'));
+      expect(ikhlas.text, contains('1'));
+      expect(ikhlas.text, contains('4'));
     });
 
     test('covers every section of the book', () {
@@ -125,9 +125,9 @@ void main() {
     test('Arabic counts read naturally', () {
       expect(timesLabel(1), 'مرة');
       expect(timesLabel(2), 'مرتان');
-      expect(timesLabel(3), '٣ مرات');
-      expect(timesLabel(33), '٣٣ مرة');
-      expect(adhkarCount(11), '١١ ذكرًا');
+      expect(timesLabel(3), '3 مرات');
+      expect(timesLabel(33), '33 مرة');
+      expect(adhkarCount(11), '11 ذكرًا');
     });
 
     test('search ignores diacritics and letter forms', () {
@@ -226,7 +226,7 @@ void main() {
       final c = await pump(tester, '/adhkar/morning');
       expect(find.text('نص أول'), findsOneWidget);
       expect(find.textContaining('تنبيه تجريبي'), findsOneWidget);
-      expect(find.text('٣ مرات'), findsOneWidget);
+      expect(find.text('3 مرات'), findsOneWidget);
 
       for (var i = 0; i < 3; i++) {
         await tester.tap(find.byType(RingCounter));
@@ -256,7 +256,7 @@ void main() {
 
     testWidgets('the counter is labelled for screen readers', (tester) async {
       await pump(tester, '/adhkar/morning');
-      expect(find.bySemanticsLabel('عدّاد، ٠ من ٣، انقر للعدّ'), findsOneWidget);
+      expect(find.bySemanticsLabel('عدّاد، 0 من 3، انقر للعدّ'), findsOneWidget);
     });
   });
 }

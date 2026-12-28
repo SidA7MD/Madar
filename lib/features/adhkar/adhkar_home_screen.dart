@@ -213,7 +213,7 @@ class _TimeCard extends StatelessWidget {
     final fg = now ? AppColors.sand : AppColors.ink;
     return Semantics(
       button: true,
-      label: '${category.title}، ${arabicDigits(done)} من ${arabicDigits(total)}${now ? '، وقتها الآن' : ''}',
+      label: '${category.title}، $done من $total${now ? '، وقتها الآن' : ''}',
       excludeSemantics: true,
       child: Material(
         color: now ? AppColors.night : AppColors.card,
@@ -259,7 +259,7 @@ class _TimeCard extends StatelessWidget {
                     ),
                     const SizedBox(width: Space.sm),
                     Text(
-                      '${arabicDigits(done)} من ${arabicDigits(total)}',
+                      '$done من $total',
                       style: readex(12, FontWeight.w500, color: now ? AppColors.mutedDark : AppColors.mutedLight),
                     ),
                   ],
