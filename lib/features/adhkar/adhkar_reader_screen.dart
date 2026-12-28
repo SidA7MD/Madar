@@ -461,7 +461,7 @@ class _CounterBar extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text('${index + 1} / $total', style: AppText.caption()),
+                      Text('${index + 1} من $total', style: AppText.caption()),
                       if (!dhikr.isGuidance && count > 0)
                         TextButton(
                           onPressed: onReset,
