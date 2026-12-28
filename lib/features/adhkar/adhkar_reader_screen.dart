@@ -154,6 +154,8 @@ class _AdhkarReaderScreenState extends ConsumerState<AdhkarReaderScreen> {
                             Expanded(
                               child: PageView.builder(
                                 controller: _pager,
+                                // Lay out the neighbouring pages while idle, not mid-swipe.
+                                allowImplicitScrolling: true,
                                 itemCount: category.items.length,
                                 onPageChanged: (i) {
                                   _advance?.cancel();

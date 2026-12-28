@@ -141,11 +141,14 @@ const adhkarAsset = 'assets/adhkar/adhkar.json';
 const morningId = 'morning';
 const eveningId = 'evening';
 
-/// Loaded the first time the adhkar tab opens, never at startup.
+/// Loaded the first time the adhkar tab opens, never at startup. Parsed on a
+/// background isolate so opening the tab does not drop frames.
 final adhkarContentProvider = FutureProvider<AdhkarContent>((ref) async {
   final raw = await rootBundle.loadString(adhkarAsset);
-  return AdhkarContent.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+  return compute(parseAdhkar, raw);
 });
+
+AdhkarContent parseAdhkar(String raw) => AdhkarContent.fromJson(jsonDecode(raw) as Map<String, dynamic>);
 
 /// Morning adhkar from الفجر until العصر, evening from العصر until the next الفجر.
 String timelyCategory(List<PrayerTime> prayers, DateTime now) {

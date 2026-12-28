@@ -208,12 +208,7 @@ class PrayerEditorRow extends ConsumerWidget {
                           ],
                         ),
                       ),
-                      Flexible(
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: TimeText(prayer.minutes, style: AppText.time(size: 18)),
-                        ),
-                      ),
+                      TimeColumn(prayer.minutes, size: 18),
                       Switch(
                         value: prayer.enabled,
                         onChanged: (v) => controller.setEnabled(prayer, v),

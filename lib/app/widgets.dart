@@ -142,6 +142,29 @@ class TimeText extends StatelessWidget {
   }
 }
 
+/// A time in a fixed-width column, so the controls after it (bells,
+/// switches) line up in a straight column whatever the time's width.
+/// It grows with the system text size and shrinks its text if needed.
+class TimeColumn extends StatelessWidget {
+  const TimeColumn(this.minutes, {super.key, this.size = 17});
+
+  final int minutes;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final width = MediaQuery.textScalerOf(context).scale(size * 5.4).clamp(size * 5.4, size * 8);
+    return SizedBox(
+      width: width,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: TimeText(minutes, style: AppText.time(size: size)),
+      ),
+    );
+  }
+}
+
 /// Bell that shows the alarm state by icon shape as well as colour.
 class BellIcon extends StatelessWidget {
   const BellIcon({super.key, required this.enabled, this.color, this.size = 22});

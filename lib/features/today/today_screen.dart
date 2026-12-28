@@ -223,12 +223,7 @@ class _PrayerRow extends ConsumerWidget {
               ],
             ),
           ),
-          Flexible(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: TimeText(prayer.minutes, style: AppText.time(size: 17)),
-            ),
-          ),
+          TimeColumn(prayer.minutes),
           IconButton(
             tooltip: prayer.enabled ? 'إيقاف تنبيه ${prayer.name}' : 'تشغيل تنبيه ${prayer.name}',
             onPressed: () => ref.read(prayersProvider.notifier).setEnabled(prayer, !prayer.enabled),

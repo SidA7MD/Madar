@@ -125,9 +125,7 @@ class _Browse extends ConsumerWidget {
     final morning = content.category(morningId);
     final evening = content.category(eveningId);
 
-    return ListView(
-      padding: const EdgeInsetsDirectional.fromSTEB(Space.lg, Space.xl, Space.lg, Space.xxl),
-      children: [
+    final top = <Widget>[
         if (morning != null && evening != null)
           IntrinsicHeight(
             child: Row(
@@ -173,19 +171,36 @@ class _Browse extends ConsumerWidget {
                 ),
           ],
         ),
-        for (final s in sections) ...[
-          _SectionHeader(title: s.title),
-          _CategoryGroup(categories: s.categories, counters: counters, onOpen: onOpen),
-        ],
-        const SizedBox(height: Space.xl),
-        Text(
+    ];
+    // Rows are built one by one as they scroll in, so a long section never
+    // builds in a single frame.
+    final rows = <Widget Function()>[
+      for (final s in sections) ...[
+        () => _SectionHeader(title: s.title),
+        for (var i = 0; i < s.categories.length; i++)
+          () => _GroupedRow(
+                first: i == 0,
+                last: i == s.categories.length - 1,
+                child: _CategoryRow(
+                  category: s.categories[i],
+                  counters: counters,
+                  onTap: () => onOpen(s.categories[i].id),
+                ),
+              ),
+      ],
+      () => const SizedBox(height: Space.xl),
+      () => Text(
           content.reviewed
               ? 'النصوص من «حصن المسلم» لسعيد بن علي بن وهف القحطاني.'
               : 'النصوص من «حصن المسلم» لسعيد بن علي بن وهف القحطاني، وتنتظر مراجعة مختص قبل النشر.',
           style: AppText.caption(),
           textAlign: TextAlign.center,
         ),
-      ],
+    ];
+    return ListView.builder(
+      padding: const EdgeInsetsDirectional.fromSTEB(Space.lg, Space.xl, Space.lg, Space.xxl),
+      itemCount: top.length + rows.length,
+      itemBuilder: (_, i) => i < top.length ? top[i] : rows[i - top.length](),
     );
   }
 }
@@ -320,28 +335,27 @@ class _SectionHeader extends StatelessWidget {
   }
 }
 
-class _CategoryGroup extends StatelessWidget {
-  const _CategoryGroup({required this.categories, required this.counters, required this.onOpen});
+class _GroupedRow extends StatelessWidget {
+  const _GroupedRow({required this.first, required this.last, required this.child});
 
-  final List<AdhkarCategory> categories;
-  final Counters counters;
-  final ValueChanged<String> onOpen;
+  final bool first;
+  final bool last;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
+    const r = Radius.circular(Radii.row);
     return Material(
       color: AppColors.card,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(Radii.row),
-        side: const BorderSide(color: AppColors.borderLight),
+        borderRadius: BorderRadius.vertical(top: first ? r : Radius.zero, bottom: last ? r : Radius.zero),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          for (var i = 0; i < categories.length; i++) ...[
-            if (i > 0) const Divider(height: 1, indent: Space.lg, endIndent: Space.lg, color: AppColors.borderLight),
-            _CategoryRow(category: categories[i], counters: counters, onTap: () => onOpen(categories[i].id)),
-          ],
+          if (!first) const Divider(height: 1, indent: Space.lg, endIndent: Space.lg, color: AppColors.borderLight),
+          child,
         ],
       ),
     );

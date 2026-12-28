@@ -52,6 +52,15 @@ python -I tool/build_adhkar.py <chapter dir> /dev/null --report   # what to look
   wording the book gives; hand fixes live in `tool/adhkar_overrides.py`.
 - The build fails if any word in a text is not in that item's source text.
 
+## Performance test
+
+```sh
+flutter drive -d <device> --profile --no-dds   --driver=test_driver/perf_driver.dart --target=integration_test/perf_test.dart
+```
+
+Warning: this reinstalls the app and erases its data (prayer times, settings,
+permissions). Do not run it on a phone whose alarms someone relies on.
+
 ## Rules the code follows
 
 - Times are stored as minutes after midnight, never as text.
