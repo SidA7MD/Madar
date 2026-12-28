@@ -3,9 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/theme.dart';
 import '../../app/widgets.dart';
+import '../alarms/alarm_scheduler.dart';
+import '../alarms/alarm_screen.dart';
 import 'app_settings.dart';
 
-/// Phase 1 shell. Sound, text size preview and test alarm arrive in Phases 4 and 6.
+/// Alarm test and help, haptics, adhkar text size. Sound choice comes in Phase 6.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -27,6 +29,9 @@ class SettingsScreen extends ConsumerWidget {
       sheet: ListView(
         padding: const EdgeInsetsDirectional.all(Space.lg),
         children: [
+          const PermissionWarningBanner(),
+          const _AlarmCard(),
+          const SizedBox(height: Space.sm),
           _Card(
             child: SwitchListTile(
               value: settings.haptics,
@@ -66,6 +71,67 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _AlarmCard extends ConsumerWidget {
+  const _AlarmCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return _Card(
+      child: Padding(
+        padding: const EdgeInsetsDirectional.all(Space.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text('التنبيهات', style: AppText.body()),
+            const SizedBox(height: Space.xs),
+            Text(
+              'جرّب التنبيه ثم أغلق التطبيق واقفل الهاتف. إن لم يرنّ فراجع النصائح أدناه.',
+              style: AppText.caption(),
+            ),
+            const SizedBox(height: Space.md),
+            FilledButton.icon(
+              onPressed: () async {
+                final messenger = ScaffoldMessenger.of(context);
+                var perms = ref.read(alarmPermissionsProvider);
+                if (!perms.notifications) {
+                  perms = await ref.read(alarmPermissionsProvider.notifier).request();
+                }
+                if (!perms.notifications) {
+                  messenger.showSnackBar(const SnackBar(content: Text('اسمح بالإشعارات أولًا')));
+                  return;
+                }
+                await ref.read(alarmSchedulerProvider).scheduleTest();
+                messenger.showSnackBar(const SnackBar(content: Text('سيرنّ التنبيه بعد دقيقة')));
+              },
+              icon: const Icon(Icons.alarm_rounded),
+              label: const Text('تجربة التنبيه بعد دقيقة'),
+            ),
+            const SizedBox(height: Space.lg),
+            Text('إن لم يرنّ التنبيه', style: readex(14, FontWeight.w600, color: AppColors.ink)),
+            const SizedBox(height: Space.xs),
+            for (final tip in const [
+              'اجعل مدار «غير مقيّد» في إعدادات البطارية، وفي سامسونج أضفه إلى «التطبيقات التي لا تدخل في وضع السكون».',
+              'الوضع الصامت أو «عدم الإزعاج» قد يكتم الصوت.',
+              'اسمح بإظهار الإشعارات بملء الشاشة ليظهر المنبّه فوق شاشة القفل.',
+            ])
+              Padding(
+                padding: const EdgeInsetsDirectional.only(top: Space.xs),
+                child: Text('• $tip', style: readex(13, FontWeight.w400, color: AppColors.mutedLight, height: 1.6)),
+              ),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(
+                onPressed: () => ref.read(openSettingsProvider)(),
+                child: const Text('فتح إعدادات التطبيق'),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

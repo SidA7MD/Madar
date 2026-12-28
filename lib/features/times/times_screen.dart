@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/theme.dart';
 import '../../app/widgets.dart';
+import '../alarms/alarm_screen.dart';
 import '../settings/app_settings.dart';
 import 'add_time_sheet.dart';
 import 'prayer_repository.dart';
@@ -92,6 +93,9 @@ class _ConfirmTimesCard extends ConsumerWidget {
           const SizedBox(height: Space.md),
           FilledButton.icon(
             onPressed: () async {
+              // Explain, then ask for the alarm permissions. The times are
+              // confirmed either way; a banner shows if alarms are blocked.
+              await explainAndRequestPermissions(context, ref);
               await ref.read(settingsProvider.notifier).update((s) => s.copyWith(onboardingDone: true));
               await ref.read(prayerRepositoryProvider).syncAlarms(ref.read(prayersProvider));
             },

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/adhkar/adhkar_screen.dart';
+import '../features/alarms/alarm_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/times/times_screen.dart';
 import '../features/today/today_screen.dart';
@@ -24,6 +25,13 @@ GoRouter buildRouter({String initialLocation = '/today'}) => GoRouter(
           ],
         ),
         GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
+        GoRoute(
+          path: '/alarm',
+          builder: (_, state) => AlarmScreen(
+            prayerId: int.tryParse(state.uri.queryParameters['p'] ?? '') ?? 0,
+            early: state.uri.queryParameters['e'] == '1',
+          ),
+        ),
       ],
     );
 

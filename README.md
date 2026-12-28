@@ -24,12 +24,16 @@ lib/
     today/                  next-prayer logic, clock, day arc, home screen
     times/                  PrayerTime model, PrayerRepository, controller, editor, add sheet
     adhkar/                 (Phase 5)
-    alarms/                 AlarmScheduler interface (no-op until Phase 4)
+    alarms/                 AlarmScheduler, alarm plan, alarm screen, permission banner
     settings/               AppSettings + screen
 assets/
   adhkar/adhkar.json        reviewed content goes here (Phase 5)
   fonts/                    Readex Pro, Amiri (OFL, bundled)
-  sounds/                   alarm sounds (Phase 4)
+  sounds/                   bundled alarm sounds (later)
+android/app/src/main/kotlin/mr/madar/madar/alarm/
+                            native alarm engine: setAlarmClock + a foreground service
+                            that plays on the alarm stream (rings locked, on silent,
+                            in battery saver); restores alarms after reboot
 ```
 
 ## Rules the code follows
@@ -47,7 +51,7 @@ assets/
 | 1 Design system and shell | Done |
 | 2 Data and times screen | Done (F2, F3, F4 apart from alarm behaviour) |
 | 3 Today screen | Done (F1, with midnight and after-العشاء tests) |
-| 4 Alarms | Next |
-| 5 Adhkar | Not started |
+| 4 Alarms | Done on a Samsung A56 (Android 17): rings locked, on silent, in battery saver. Sound choice (F10) moves to Phase 6 |
+| 5 Adhkar | Next |
 | 6 Settings and polish | Not started |
 | 7 Hardening | Not started |

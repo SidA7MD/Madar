@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../../app/theme.dart';
 import '../../app/widgets.dart';
 import '../../core/time_utils.dart';
+import '../alarms/alarm_screen.dart';
 import '../settings/app_settings.dart';
 import '../times/prayer_time.dart';
 import '../times/prayers_controller.dart';
@@ -55,7 +56,7 @@ class TodayScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (!onboarded) const _SampleTimesBanner(),
+                    if (!onboarded) const _SampleTimesBanner() else const PermissionWarningBanner(),
                     for (final p in prayers)
                       Padding(
                         padding: const EdgeInsetsDirectional.only(bottom: Space.sm),
