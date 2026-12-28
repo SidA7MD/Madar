@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../features/adhkar/adhkar_screen.dart';
+import '../features/adhkar/adhkar_home_screen.dart';
+import '../features/adhkar/adhkar_reader_screen.dart';
 import '../features/alarms/alarm_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/times/times_screen.dart';
@@ -17,7 +18,18 @@ GoRouter buildRouter({String initialLocation = '/today'}) => GoRouter(
               routes: [GoRoute(path: '/today', builder: (_, _) => const TodayScreen())],
             ),
             StatefulShellBranch(
-              routes: [GoRoute(path: '/adhkar', builder: (_, _) => const AdhkarScreen())],
+              routes: [
+                GoRoute(
+                  path: '/adhkar',
+                  builder: (_, _) => const AdhkarHomeScreen(),
+                  routes: [
+                    GoRoute(
+                      path: ':id',
+                      builder: (_, state) => AdhkarReaderScreen(categoryId: state.pathParameters['id']!),
+                    ),
+                  ],
+                ),
+              ],
             ),
             StatefulShellBranch(
               routes: [GoRoute(path: '/times', builder: (_, _) => const TimesScreen())],

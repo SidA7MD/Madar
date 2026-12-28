@@ -23,11 +23,11 @@ lib/
   features/
     today/                  next-prayer logic, clock, day arc, home screen
     times/                  PrayerTime model, PrayerRepository, controller, editor, add sheet
-    adhkar/                 content model, daily counters, reader with ring counter
+    adhkar/                 browser with search, reader with ring counter, daily counters
     alarms/                 AlarmScheduler, alarm plan, alarm screen, permission banner
     settings/               AppSettings + screen
 assets/
-  adhkar/adhkar.json        verbatim from Hisn al-Muslim (tool/import_hisn_almuslim.py);
+  adhkar/adhkar.json        all of Hisn al-Muslim, built by tool/build_adhkar.py;
                             "reviewed": false until a qualified reviewer signs off
   fonts/                    Readex Pro, Amiri (OFL, bundled)
   sounds/                   bundled alarm sounds (later)
@@ -36,6 +36,21 @@ android/app/src/main/kotlin/mr/madar/madar/alarm/
                             that plays on the alarm stream (rings locked, on silent,
                             in battery saver); restores alarms after reboot
 ```
+
+## Adhkar content
+
+`tool/build_adhkar.py` builds `assets/adhkar/adhkar.json` from the Hisn al-Muslim API
+(hisnmuslim.com). Download the chapter files, then run:
+
+```sh
+python -I tool/build_adhkar.py <chapter dir> assets/adhkar/adhkar.json
+python -I tool/build_adhkar.py <chapter dir> /dev/null --report   # what to look at
+```
+
+- Only the words to say go in `text`; instructions, counts and notes are separated.
+- Morning and evening are curated in `tool/adhkar_morning_evening.py` with the evening
+  wording the book gives; hand fixes live in `tool/adhkar_overrides.py`.
+- The build fails if any word in a text is not in that item's source text.
 
 ## Rules the code follows
 
@@ -53,6 +68,6 @@ android/app/src/main/kotlin/mr/madar/madar/alarm/
 | 2 Data and times screen | Done (F2, F3, F4 apart from alarm behaviour) |
 | 3 Today screen | Done (F1, with midnight and after-العشاء tests) |
 | 4 Alarms | Done on a Samsung A56 (Android 17): rings locked, on silent, in battery saver. Sound choice (F10) moves to Phase 6 |
-| 5 Adhkar | Code done (F7, F8). Waiting on the content review and a check of hisnmuslim.com reuse terms |
+| 5 Adhkar | Code done (F7, F8): all of Hisn al-Muslim, morning and evening separate. Waiting on the content review and a check of hisnmuslim.com reuse terms |
 | 6 Settings and polish | Next |
 | 7 Hardening | Not started |
